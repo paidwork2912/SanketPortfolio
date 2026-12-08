@@ -1,0 +1,940 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanket Ramchandra Ghadage | Resume</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBg: '#111315',
+            darkCard: '#181b1e',
+            lightBg: '#e6e6e1',
+            accent: '#2ab598',
+            accentBright: '#42b893',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #111315;
+      color: #f3f3f3;
+      overflow-x: hidden;
+    }
+
+    /* Hero Spotlight & Blending */
+    .hero-spotlight {
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14) 0%, rgba(17, 19, 21, 0.96) 56%, #111315 100%);
+    }
+
+
+    /* Hollow Outline Text for Journey Background */
+    .text-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Blinking Terminal Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+    .stack-wheel-stage {
+      width: min(328px, 100vw);
+      height: min(328px, 100vw);
+    }
+    @media (min-width: 640px) {
+      .stack-wheel-stage { width: 470px; height: 470px; }
+    }
+    @media (min-width: 768px) {
+      .stack-wheel-stage { width: 540px; height: 540px; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111315; }
+    ::-webkit-scrollbar-thumb { background: #2e3236; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2ab598; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-black">
+
+  <!-- Dynamic Adaptive Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-darkBg/80 backdrop-blur-md text-white">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
+        <span id="navDot" class="w-2 h-2 rounded-full bg-white inline-block transition-colors"></span>
+        Sanket Ghadage
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium">
+        <a href="#journey" class="opacity-80 hover:opacity-100 transition">Education</a>
+        <a href="#work" class="opacity-80 hover:opacity-100 transition">Projects</a>
+        <a href="#stack" class="opacity-80 hover:opacity-100 transition">Skills</a>
+        <a href="#research" class="opacity-80 hover:opacity-100 transition">Experience</a>
+        <a href="#contact" class="opacity-80 hover:opacity-100 transition">Contact</a>
+        <button id="openSearchBtn" class="flex items-center gap-2 opacity-80 hover:opacity-100 transition pl-2">
+          <span>Search</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono border border-current/25 rounded">Ctrl K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (With Scroll Blur & Curtain Rise) -->
+  <section id="top" class="relative h-[165vh] bg-darkBg">
+    <div class="sticky top-0 h-screen w-full flex flex-col justify-between pt-20 pb-10 px-6 hero-spotlight overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col items-center justify-center relative my-auto">
+        <h1 id="heroTopName" class="font-display text-[23vw] md:text-[18rem] leading-[0.82] tracking-tight text-white uppercase select-none z-0 text-center will-change-transform">
+          SANKET
+        </h1>
+
+        <div id="heroPortraitWrap" class="relative z-10 -mt-[25vw] md:-mt-[300px] -mb-[12vw] md:-mb-48 w-[76vw] max-w-[520px] h-[420px] md:h-[620px] pointer-events-none will-change-transform flex items-end justify-center">
+          <img src="./sanket-cutout.png" alt="Sanket Ghadage" class="hero-portrait w-full h-full object-contain object-bottom -translate-y-16 md:-translate-y-24 select-none drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]">
+        </div>
+
+        <h1 id="heroBottomName" class="font-display text-[23vw] md:text-[18rem] leading-[0.82] tracking-tight text-white uppercase select-none z-20 text-center mix-blend-lighten will-change-transform">
+          GHADAGE
+        </h1>
+      </div>
+
+      <div id="heroFooterBar" class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 z-30 pt-6 transition-opacity">
+        <div>
+          <p class="text-base md:text-lg font-semibold text-white">Information Technology Engineering Student</p>
+          <p class="text-xs md:text-sm text-neutral-400 mt-0.5">Vikhroli, Mumbai, India</p>
+        </div>
+
+        <a href="#contact" class="inline-flex items-center gap-2 bg-accent hover:bg-accentBright text-black font-semibold text-sm px-5 py-2.5 rounded-full transition shadow-lg">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCROLL-CHOREOGRAPHED TERMINAL "WHOAMI" SPLIT TRANSITION -->
+  <section id="whoamiSection" class="relative z-20 -mt-[45vh] h-[570vh] bg-darkBg rounded-t-3xl shadow-[0_-25px_60px_rgba(0,0,0,0.85)]">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-6">
+      
+      <!-- Giant Split Text ("who" & "ami") -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-20">
+        <span id="splitWho" class="font-display text-[22vw] md:text-[15rem] text-[#e6e6e1] tracking-tight leading-none will-change-transform">
+          who
+        </span>
+        <span class="w-4 md:w-8"></span>
+        <span id="splitAmi" class="font-display text-[22vw] md:text-[15rem] text-[#e6e6e1] tracking-tight leading-none will-change-transform">
+          ami
+        </span>
+      </div>
+
+      <!-- Expanding macOS Terminal Window -->
+      <div id="terminalBox" class="relative z-10 w-[92vw] max-w-[680px] h-[360px] md:h-[420px] bg-[#181b1f] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden will-change-transform">
+        <div class="h-10 bg-[#202429] px-4 flex items-center justify-between border-b border-white/5 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#2ab598]"></span>
+            <span class="w-3 h-3 rounded-full bg-neutral-600"></span>
+            <span class="w-3 h-3 rounded-full bg-neutral-600"></span>
+          </div>
+          <span class="font-mono text-xs text-neutral-400">sanket@portfolio: ~</span>
+          <div class="w-10"></div>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center p-6 font-mono text-lg md:text-2xl">
+          <div class="flex items-center gap-2">
+            <span class="text-rose-400">~</span>
+            <span class="text-accent">$</span>
+            <span id="typedCommand" class="text-white"></span>
+            <span class="inline-block w-3 h-6 md:h-7 bg-accent cursor-blink"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Revealed 2-Column Bio + Verbose Output -->
+      <div id="bioReveal" class="absolute inset-0 z-30 max-w-6xl mx-auto px-6 flex items-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+          <div class="lg:col-span-6">
+            <h2 class="font-display text-4xl sm:text-5xl md:text-[3.5rem] uppercase leading-[0.98] tracking-tight text-white mb-6">
+              I turn messy, real-world workflows into web systems people use every day.
+            </h2>
+            <p class="text-neutral-400 text-sm md:text-base leading-relaxed">
+              To acquire adequate knowledge and training that would help me make continual contributions towards the field and my future organization I become a part of.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#181b1f] border border-white/10 rounded-2xl p-6 md:p-8 font-mono text-xs md:text-sm shadow-2xl">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="text-rose-400">~</span>
+              <span class="text-accent">$</span>
+              <span class="text-white">whoami --verbose</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">name</span>
+                <span class="col-span-8 text-neutral-200">Sanket Ramchandra Ghadage</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">role</span>
+                <span class="col-span-8 text-neutral-200">B.E. Information Technology student</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">based</span>
+                <span class="col-span-8 text-neutral-200"> Mumbai, India</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">studying</span>
+                <span class="col-span-8 text-neutral-200">B.E. IT, BR Harne College of Engineering, 2025 - Present</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">shipped</span>
+                <span class="col-span-8 text-neutral-200">Freelancer</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">diploma</span>
+                <span class="col-span-8 text-neutral-200">Information Technology Diploma, 81.43%</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">skills</span>
+                <span class="col-span-8 text-neutral-200">MERN Stack , DSA </span>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 text-neutral-500">status</span>
+                <span class="col-span-8 text-accent">Learning Data Analytics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. HORIZONTAL SCROLL-JACKED JOURNEY TIMELINE WITH DEPTH BLUR -->
+  <section id="journey" class="relative h-[900vh] bg-darkBg border-t border-white/5">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-20">
+      <div class="max-w-7xl mx-auto w-full px-6 z-20">
+        <p class="text-xs font-semibold tracking-wide text-neutral-400">The Journey So Far</p>
+      </div>
+
+      <div class="absolute inset-0 flex items-center pointer-events-none select-none overflow-hidden z-0">
+        <div id="journeyWatermark" class="font-display text-[22vw] md:text-[18rem] whitespace-nowrap text-outline uppercase tracking-tight will-change-transform">
+          LEARNING BY BUILDING / LEARNING BY BUILDING / LEARNING BY BUILDING
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full my-auto">
+        <div id="journeyTrack" class="flex items-center will-change-transform" style="padding-left: 22vw;"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto w-full px-8 z-20">
+        <div class="relative flex items-center justify-between">
+          <div class="absolute left-0 right-0 h-[1px] bg-white/15"></div>
+          <div id="journeyProgressLine" class="absolute left-0 h-[2px] bg-accent transition-all duration-100" style="width: 0%;"></div>
+          <div id="journeyDots" class="relative z-10 w-full flex items-center justify-between"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ACADEMIC AND PERSONAL PROJECTS -->
+  <section id="work" class="bg-lightBg text-[#111315] py-24 md:py-32 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-start justify-between gap-4 mb-16">
+      <div>
+        <p class="font-mono text-[10px] md:text-xs tracking-[0.22em] text-neutral-500 mb-2">ACADEMIC / PERSONAL</p>
+        <h2 class="font-display text-5xl md:text-7xl tracking-tight uppercase leading-none">PROJECTS</h2>
+      </div>
+      <p class="text-sm text-neutral-600 md:text-right max-w-xs leading-relaxed">
+        Capstone, mini, and personal projects from my Diploma and B.E. studies.
+      </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+      <article class="group rounded-2xl border border-black/10 bg-white/65 p-6 md:p-8 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+        <div class="flex items-center justify-between gap-4 border-b border-black/10 pb-4 mb-6">
+          <span class="font-mono text-[10px] tracking-[0.18em] text-[#177c67]">01 / DIPLOMA CAPSTONE</span>
+          <span class="font-mono text-[10px] text-neutral-500">VIDYALANKAR POLYTECHNIC</span>
+        </div>
+        <h3 class="font-display text-3xl md:text-4xl uppercase tracking-tight">Business Management System</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mt-3 max-w-xl">My final-year Diploma capstone project, developed at Vidyalankar Polytechnic.</p>
+      </article>
+
+      <article class="group rounded-2xl border border-black/10 bg-white/65 p-6 md:p-8 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+        <div class="flex items-center justify-between gap-4 border-b border-black/10 pb-4 mb-6">
+          <span class="font-mono text-[10px] tracking-[0.18em] text-[#177c67]">02 / JAVA MINI PROJECT</span>
+          <span class="font-mono text-[10px] text-neutral-500">B.E. · SECOND YEAR</span>
+        </div>
+        <h3 class="font-display text-3xl md:text-4xl uppercase tracking-tight">ATM Management System</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mt-3 max-w-xl">A Java mini project completed during the second year of my B.E. studies.</p>
+      </article>
+
+      <article class="group rounded-2xl border border-black/10 bg-white/65 p-6 md:p-8 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+        <div class="flex items-center justify-between gap-4 border-b border-black/10 pb-4 mb-6">
+          <span class="font-mono text-[10px] tracking-[0.18em] text-[#177c67]">03 / SQL PROJECT</span>
+          <span class="font-mono text-[10px] text-neutral-500">DATABASE</span>
+        </div>
+        <h3 class="font-display text-3xl md:text-4xl uppercase tracking-tight">Student Management System</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mt-3 max-w-xl">A student management project built with SQL.</p>
+      </article>
+
+      <article class="group rounded-2xl border border-black/10 bg-white/65 p-6 md:p-8 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+        <div class="flex items-center justify-between gap-4 border-b border-black/10 pb-4 mb-6">
+          <span class="font-mono text-[10px] tracking-[0.18em] text-[#177c67]">04 / CORE C++ PROJECT</span>
+          <span class="font-mono text-[10px] text-neutral-500">C++</span>
+        </div>
+        <h3 class="font-display text-3xl md:text-4xl uppercase tracking-tight">Quiz Management System</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mt-3 max-w-xl">A quiz management project built using Core C++.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="freelance" class="bg-lightBg text-[#111315] py-20 md:py-24 border-t border-black/10">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-9">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-neutral-500 mb-2">SELECTED CLIENT WORK</p>
+          <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight">Freelance Projects</h2>
+        </div>
+        <p class="text-sm text-neutral-600 max-w-sm">Web projects created for clients and organizations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="min-h-[220px] flex flex-col p-6 rounded-2xl bg-white/75 border border-black/10 shadow-sm">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-mono text-[10px] tracking-widest text-neutral-500">01 / CLIENT WEBSITE</span>
+            <span class="font-mono text-xs text-neutral-500">2026</span>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Mayur Dental Care</h3>
+          <a href="https://www.mayurdentalcare.in" target="_blank" rel="noopener noreferrer" class="mt-auto pt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#177c67] hover:underline">
+            Visit live website <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="min-h-[220px] flex flex-col p-6 rounded-2xl bg-white/75 border border-black/10 shadow-sm">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-mono text-[10px] tracking-widest text-neutral-500">02 / ORGANIZATION WEBSITE</span>
+            <span class="font-mono text-xs text-neutral-500">2026</span>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Bajirao Patil Pathsanstha</h3>
+          <span class="mt-auto pt-6 inline-flex items-center gap-2 text-xs font-semibold text-amber-800">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>Work in progress
+          </span>
+        </article>
+
+        <article class="min-h-[220px] flex flex-col p-6 rounded-2xl bg-white/75 border border-black/10 shadow-sm">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-mono text-[10px] tracking-widest text-neutral-500">03 / WEBSITE</span>
+            <span class="font-mono text-xs text-neutral-500">2024</span>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Container Website</h3>
+          <span class="mt-auto pt-6 text-xs font-mono text-neutral-500">Freelance project</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lightBg text-[#111315] pb-24 md:pb-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <h3 class="font-display text-3xl md:text-5xl uppercase tracking-tight mb-3">Personal Projects</h3>
+      <p class="text-sm text-neutral-600 mb-8">These projects are different from academic or co-curricular projects.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="p-6 rounded-2xl bg-white/70 border border-black/10"><h4 class="font-bold mb-2">AI-Powered Code Reviewer using MERN Stack</h4><p class="text-sm text-neutral-700">Uses AI to analyze and review code, suggest improvements, and support development efficiency while learning full-stack development with AI integration.</p></article>
+        <article class="p-6 rounded-2xl bg-white/70 border border-black/10"><h4 class="font-bold mb-2">AI Image Generation App using MERN</h4><p class="text-sm text-neutral-700">Integrates AI APIs to generate images from text prompts, with image history, user interaction, and a responsive interface.</p></article>
+        <article class="p-6 rounded-2xl bg-white/70 border border-black/10"><h4 class="font-bold mb-2">Indian Heritage &amp; Cultural Website</h4><p class="text-sm text-neutral-700">Created for an internal college hackathon to showcase Indian monuments, traditions, festivals, and regional diversity.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THE STACK (SCROLL-DRIVEN BI-DIRECTIONAL ROTATING WHEEL) -->
+  <section id="stack" class="relative h-[360vh] bg-lightBg text-[#111315] border-t border-black/10">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center px-6 pt-12">
+      <div class="max-w-7xl mx-auto w-full">
+      <h2 class="font-display text-5xl md:text-7xl tracking-tight uppercase leading-none mb-4 md:mb-0">SKILLS</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+          
+          <!-- Circular Scroll-Rotating 6-Card Wheel -->
+          <div class="lg:col-span-9 flex items-center justify-center">
+            <div class="stack-wheel-stage relative flex items-center justify-center">
+              
+              <!-- Rotating Ring Container (Driven continuously by ScrollY) -->
+              <div id="stackWheel" class="absolute inset-0 will-change-transform"></div>
+
+              <!-- Center Static Tools Readout -->
+              <div class="relative z-20 text-center pointer-events-none w-[116px] min-h-[120px] px-2 py-1.5 md:w-auto md:min-h-0 md:px-4 md:py-0 md:max-w-[220px] flex flex-col justify-center rounded-2xl bg-white/95 border border-black/10 shadow-md md:bg-transparent md:border-0 md:shadow-none">
+                <span class="inline-flex items-center justify-center gap-1.5 text-[8px] sm:text-[10px] uppercase tracking-[0.16em] md:tracking-[0.2em] font-mono text-neutral-500 mb-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Skill set</span>
+                <h3 id="wheelCenterTitle" class="text-sm md:text-lg font-bold text-[#111315] mb-1">Languages</h3>
+                <p id="wheelCenterDescription" class="text-[8px] md:text-xs leading-tight text-neutral-500 mb-1.5 md:mb-3">Core programming foundations</p>
+                <ul id="wheelCenterTools" class="flex flex-wrap justify-center gap-1 md:gap-1.5 text-[8px] md:text-xs text-neutral-800 font-semibold"></ul>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Side Category Selector List -->
+          <div class="lg:col-span-3 flex flex-row lg:flex-col flex-wrap justify-center lg:items-end gap-3 text-sm" id="stackSideNav"></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERNSHIP AND CO-CURRICULAR ACTIVITIES -->
+  <section id="research" class="bg-darkBg text-white py-24 md:py-32 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-5xl md:text-7xl tracking-tight uppercase">EXPERIENCE</h2>
+      <p class="text-lg text-white font-semibold mt-2">
+        <span class="text-accent font-mono">1</span> internship and college activities
+      </p>
+      <p class="text-neutral-400 text-sm max-w-2xl mt-1.5 mb-12">
+        Healthcare web development, ideathons, event production, and collaborative college projects.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-darkCard border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-accent/50 transition">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-neutral-500">01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 text-accent border border-white/10">June - July 2024</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug mb-3">
+              Tejyash Cyber Solution
+            </h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Designed a responsive healthcare website with About Us, Services, Contact Us, Reviews, hospital contacts, disease details, symptoms, and preventive guidance.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-neutral-500">
+            Responsive healthcare website
+          </div>
+        </div>
+
+        <div class="bg-darkCard border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-accent/50 transition">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-neutral-500">02</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 text-accent border border-white/10">April 2024</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug mb-3">
+             TechShala
+            </h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Participated in an Ideathon with surprise topics, and helped organize the TechShala Drone Competition, CodeQuiz, and Debate Competition.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-neutral-500">
+            Participation and event organization
+          </div>
+        </div>
+
+        <div class="bg-darkCard border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-accent/50 transition">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-neutral-500">03</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 text-accent border border-white/10">2024 - Present</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug mb-3">
+              Video production and internal hackathon
+            </h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Captured and edited video at Techshala 2024. Collaborated in an internal college hackathon to build a website about Indian heritage and culture.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-neutral-500">
+            Co-curricular activities
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT SECTION -->
+  <section id="contact" class="bg-darkBg text-white py-24 md:py-32 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-neutral-400 mb-6">
+        <span class="flex items-center gap-2 text-accent">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          Information Technology Engineering Student
+        </span>
+        <span>Vikhroli, Mumbai, India</span>
+      </div>
+
+      <h2 class="font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.15em] uppercase text-white mb-6">
+        LET'S BUILD
+      </h2>
+
+      <p class="text-neutral-400 text-base max-w-xl mb-12">
+        I am interested in Website Development , Logic Building, and learning Data Analytics and DSA in C++.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-4">
+          <a href="mailto:sanketghadage205@gmail.com" class="block p-4 rounded-xl bg-darkCard border border-white/10 hover:border-accent transition">
+            <div class="font-mono text-[11px] text-neutral-500">EMAIL</div>
+            <div class="text-sm font-medium text-white mt-1">sanketghadage205@gmail.com</div>
+          </a>
+
+          <a href="tel:+919082697592" class="block p-4 rounded-xl bg-darkCard border border-white/10 hover:border-accent transition">
+            <div class="font-mono text-[11px] text-neutral-500">PHONE</div>
+            <div class="text-sm font-medium text-white mt-1">+91 9082697592</div>
+          </a>
+
+          <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
+            <a href="https://www.linkedin.com/in/sanket-ramchandra-ghadage-818400365/" class="px-4 py-2.5 rounded-lg bg-[#0A66C2]/10 border border-[#0A66C2] text-[#70b7ff] hover:bg-[#0A66C2] transition">LinkedIn</a>
+            <a href="https://github.com/sanketghadagee29" class="px-4 py-2.5 rounded-lg bg-[#f0f6fc]/10 border border-[#f0f6fc]/20 text-[#f0f6fc] hover:bg-[#f0f6fc]/20 transition">GitHub</a>
+            <a href="https://wa.me/919082697592?text=Hi%20Sanket%2C%20I%27d%20like%20to%20connect%20with%20you%20about%20a%20work%20opportunity.%20Are%20you%20available%20to%20talk%3F" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#25D366]/15 border border-[#25D366]/30 text-[#65e693] hover:bg-[#25D366]/25 transition">WhatsApp</a>
+            <!-- <a href="#top" class="px-4 py-2.5 rounded-lg bg-accent text-black font-semibold hover:bg-accentBright transition">Resume</a> -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-darkCard border border-white/10 rounded-2xl p-6 md:p-8">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.2em] text-accent mb-2">CURRENTLY EXPLORING</p>
+              <h3 class="text-xl md:text-2xl font-bold text-white">Building what’s next</h3>
+            </div>
+            <span class="w-10 h-10 rounded-full border border-accent/30 text-accent flex items-center justify-center text-lg">↗</span>
+          </div>
+          <p class="text-sm text-neutral-400 leading-relaxed mb-6">I’m strengthening my foundations while exploring the tools and ideas behind useful, data-informed web products.</p>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] border border-white/5 px-4 py-3">
+              <span class="text-sm font-medium text-white">Data Analytics</span><span class="font-mono text-[10px] text-neutral-500">01</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] border border-white/5 px-4 py-3">
+              <span class="text-sm font-medium text-white">Data Structures &amp; Algorithms in C++</span><span class="font-mono text-[10px] text-neutral-500">02</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] border border-white/5 px-4 py-3">
+              <span class="text-sm font-medium text-white">Full-stack web development</span><span class="font-mono text-[10px] text-neutral-500">03</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-darkBg border-t border-white/10 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
+      <p>� 2026 Sanket Ramchandra Ghadage</p>
+      <a href="#top" class="hover:text-white transition">Back to Top</a>
+    </div>
+  </footer>
+
+  <!-- Background music is paused for now.
+  <audio id="backgroundMusic" loop preload="metadata" autoplay>
+    <source src="./hit-the-floor.mp3" type="audio/mpeg">
+  </audio>
+  -->
+
+  <!-- Ctrl+K Quick Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-darkCard border border-white/15 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-white">
+      <div class="p-4 border-b border-white/10 flex items-center gap-3">
+        <span class="font-mono text-xs text-accent">~ $</span>
+        <input id="modalSearchInput" type="text" placeholder="Jump to Journey, Work, Stack, Research, Contact..." class="w-full bg-transparent text-sm text-white placeholder-neutral-500 focus:outline-none" />
+        <button id="closeSearchBtn" class="font-mono text-xs text-neutral-500 hover:text-white">ESC</button>
+      </div>
+      <div class="p-2 max-h-64 overflow-y-auto divide-y divide-white/5 font-mono text-xs">
+        <a href="#journey" onclick="closeModal()" class="block p-3 hover:bg-white/5 rounded-lg text-neutral-300">01. Education and Experience</a>
+        <a href="#work" onclick="closeModal()" class="block p-3 hover:bg-white/5 rounded-lg text-neutral-300">02. Academic and Personal Projects</a>
+        <a href="#stack" onclick="closeModal()" class="block p-3 hover:bg-white/5 rounded-lg text-neutral-300">03. Skills</a>
+        <a href="#research" onclick="closeModal()" class="block p-3 hover:bg-white/5 rounded-lg text-neutral-300">04. Internship and Activities</a>
+        <a href="#contact" onclick="closeModal()" class="block p-3 hover:bg-white/5 rounded-lg text-neutral-300">05. Contact � Let�s Build</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. HERO SCROLL BLUR & DISSOLVE
+    ===================================================================== */
+    const heroSection = document.getElementById('top');
+    const heroTopName = document.getElementById('heroTopName');
+    const heroBottomName = document.getElementById('heroBottomName');
+    const heroPortraitWrap = document.getElementById('heroPortraitWrap');
+    const heroFooterBar = document.getElementById('heroFooterBar');
+
+    function updateHeroScroll() {
+      const rect = heroSection.getBoundingClientRect();
+      const totalScroll = heroSection.offsetHeight - window.innerHeight;
+      if (totalScroll <= 0) return;
+
+      const p = Math.min(1, Math.max(0, -rect.top / totalScroll));
+      const blurPx = p * 14;
+      const opacity = Math.max(0, 1 - p * 1.35);
+
+      heroTopName.style.filter = `blur(${blurPx}px)`;
+      heroTopName.style.transform = `translate3d(0, -${p * 60}px, 0)`;
+      heroTopName.style.opacity = opacity;
+
+      heroBottomName.style.filter = `blur(${blurPx}px)`;
+      heroBottomName.style.transform = `translate3d(0, ${p * 40}px, 0)`;
+      heroBottomName.style.opacity = opacity;
+
+      heroPortraitWrap.style.filter = `blur(${p * 10}px)`;
+      heroPortraitWrap.style.opacity = Math.max(0, 1 - p * 1.1);
+      heroFooterBar.style.opacity = Math.max(0, 1 - p * 2.5);
+    }
+
+    /* =====================================================================
+       1. SCROLL-CHOREOGRAPHED TERMINAL "WHOAMI" SPLIT & ZOOM
+    ===================================================================== */
+    const whoamiSection = document.getElementById('whoamiSection');
+    const splitWho = document.getElementById('splitWho');
+    const splitAmi = document.getElementById('splitAmi');
+    const terminalBox = document.getElementById('terminalBox');
+    const typedCommand = document.getElementById('typedCommand');
+    const bioReveal = document.getElementById('bioReveal');
+    const fullCmd = "whoami";
+
+    function updateWhoamiScroll() {
+      const rect = whoamiSection.getBoundingClientRect();
+      const totalScroll = whoamiSection.offsetHeight - window.innerHeight;
+      if (totalScroll <= 0) return;
+
+      const p = Math.min(1, Math.max(0, -rect.top / totalScroll));
+
+      const splitP = Math.min(1, p / 0.55);
+      const spreadPx = splitP * (window.innerWidth * 0.34);
+      const textBlur = Math.max(0, (splitP - 0.35) * 18);
+      const textOpacity = Math.max(0, 1 - Math.max(0, (splitP - 0.55) * 2.2));
+
+      splitWho.style.transform = `translate3d(-${spreadPx}px, 0, 0)`;
+      splitAmi.style.transform = `translate3d(${spreadPx}px, 0, 0)`;
+      splitWho.style.filter = `blur(${textBlur}px)`;
+      splitAmi.style.filter = `blur(${textBlur}px)`;
+      splitWho.style.opacity = textOpacity;
+      splitAmi.style.opacity = textOpacity;
+
+      const termScale = 0.85 + splitP * 0.35;
+      const charCount = Math.floor(Math.min(1, p / 0.45) * fullCmd.length);
+      typedCommand.textContent = fullCmd.slice(0, charCount);
+
+      if (p > 0.62) {
+        const fadeP = Math.min(1, (p - 0.62) / 0.25);
+        terminalBox.style.opacity = 1 - fadeP;
+        terminalBox.style.transform = `scale(${termScale + fadeP * 0.15})`;
+        bioReveal.style.opacity = fadeP;
+        bioReveal.style.pointerEvents = fadeP > 0.5 ? 'auto' : 'none';
+      } else {
+        terminalBox.style.opacity = 1;
+        terminalBox.style.transform = `scale(${termScale})`;
+        bioReveal.style.opacity = 0;
+        bioReveal.style.pointerEvents = 'none';
+      }
+    }
+
+    /* =====================================================================
+       2. HORIZONTAL SCROLL-JACKED JOURNEY TIMELINE WITH DEPTH BLUR
+    ===================================================================== */
+    const milestones = [
+      { year: "May 2022", title: "SECONDARY SCHOOL (SSC)", desc: "Guru Nanak English High School. Completed secondary school with 75.40%." },
+      { year: "2024", title: "TECHSHALA VIDEOGRAPHER & EDITOR", desc: "Captured event energy and crowd engagement using cinematic techniques and smooth transitions." },
+      { year: "June - July 2024", title: "WEB DEVELOPER INTERNSHIP AT TCYS", desc: "Designed a responsive healthcare website with service, contact, review, and hospital directory sections for Tejyash Cyber Solution" },
+      { year: "June 2025", title: "DIPLOMA IN INFORMATION TECHNOLOGY", desc: "Vidyalankar Polytechnic, Wadala. Completed Diploma in Engineering with 81.49%." },
+      { year: "August 2025 - Present", title: "BACHELOR OF ENGINEERING", desc: "Studying Information Technology at BR Harne College of Engineering. Current SGPA: 7.1." },
+      { year: "AY-2026-2027", title: "TECHNICAL HEAD & SOCIAL MEDIA HEAD", desc: "Serving as Technical Head and Social Media Head at the BR Harne College IT Student Association." },
+      { year: "August 2024 - Present", title: "FREELANCER", desc: "Working as a freelancer since August 2024." },
+
+    
+    ];
+
+    const journeySection = document.getElementById('journey');
+    const journeyTrack = document.getElementById('journeyTrack');
+    const journeyWatermark = document.getElementById('journeyWatermark');
+    const journeyProgressLine = document.getElementById('journeyProgressLine');
+    const journeyDots = document.getElementById('journeyDots');
+
+    milestones.forEach((m, idx) => {
+      const slide = document.createElement('div');
+      slide.className = "journey-slide shrink-0 w-[76vw] md:w-[56vw] pr-12 transition-opacity duration-150";
+      slide.innerHTML = `
+        <h3 class="font-display text-4xl sm:text-5xl md:text-6xl uppercase text-white leading-[0.95] tracking-tight max-w-xl">
+          ${m.title}
+        </h3>
+        <div class="inline-block mt-4 mb-3 px-3.5 py-1 rounded-full bg-white/10 font-mono text-xs font-semibold text-neutral-200">
+          ${m.year}
+        </div>
+        <p class="text-neutral-400 text-sm md:text-base max-w-lg leading-relaxed">
+          ${m.desc}
+        </p>
+      `;
+      journeyTrack.appendChild(slide);
+
+      const dot = document.createElement('button');
+      dot.className = "journey-dot w-3.5 h-3.5 rounded-full border-2 border-neutral-600 bg-darkBg transition-all duration-200";
+      dot.setAttribute('aria-label', `Jump to ${m.year}`);
+      dot.onclick = () => {
+        const totalScroll = journeySection.offsetHeight - window.innerHeight;
+        const targetY = journeySection.offsetTop + (idx / (milestones.length - 1)) * totalScroll;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      };
+      journeyDots.appendChild(dot);
+    });
+
+    const slideEls = document.querySelectorAll('.journey-slide');
+    const dotEls = document.querySelectorAll('.journey-dot');
+
+    function updateJourneyScroll() {
+      const rect = journeySection.getBoundingClientRect();
+      const totalScroll = journeySection.offsetHeight - window.innerHeight;
+      if (totalScroll <= 0) return;
+
+      const p = Math.min(1, Math.max(0, -rect.top / totalScroll));
+      const slideWidthVw = window.innerWidth >= 768 ? 56 : 76;
+      const maxShiftVw = (milestones.length - 1) * slideWidthVw;
+      const currentShiftVw = p * maxShiftVw;
+
+      journeyTrack.style.transform = `translate3d(-${currentShiftVw}vw, 0, 0)`;
+      journeyWatermark.style.transform = `translate3d(-${p * 35}%, 0, 0)`;
+      journeyProgressLine.style.width = `${p * 100}%`;
+
+      const activeFloat = p * (milestones.length - 1);
+
+      slideEls.forEach((el, idx) => {
+        const dist = Math.abs(idx - activeFloat);
+        const blur = Math.min(8, dist * 6);
+        const opacity = Math.max(0.25, 1 - dist * 0.55);
+        el.style.filter = `blur(${blur}px)`;
+        el.style.opacity = opacity;
+      });
+
+      dotEls.forEach((dot, idx) => {
+        if (idx <= activeFloat + 0.15) {
+          dot.classList.remove('border-neutral-600', 'bg-darkBg');
+          dot.classList.add('border-accent', 'bg-accent', 'shadow-[0_0_12px_#2ab598]');
+        } else {
+          dot.classList.add('border-neutral-600', 'bg-darkBg');
+          dot.classList.remove('border-accent', 'bg-accent', 'shadow-[0_0_12px_#2ab598]');
+        }
+      });
+    }
+
+    /* =====================================================================
+       4. THE STACK � SCROLL-DRIVEN BI-DIRECTIONAL ROTATING WHEEL
+       (Scrolling down rotates wheel forward; scrolling up reverses it!)
+    ===================================================================== */
+    const stackCategories = [
+      { name: "Languages", unit: "skills", description: "Core programming foundations", tools: ["Python", "C++", "JavaScript"] },
+      { name: "Frontend", unit: "skills", description: "Building responsive web interfaces", tools: ["HTML", "CSS", "JavaScript", "React"] },
+      { name: "Backend", unit: "skills", description: "Server-side development", tools: ["Node.js", "Express.js"] },
+      { name: "Databases", unit: "skills", description: "Working with structured and cloud data", tools: ["SQL", "MongoDB", "Firebase"] },
+      { name: "Tools", unit: "tools", description: "Everyday coding environment", tools: ["Visual Studio", "Notepad", "Notepad++"] },
+      { name: "Focus areas", unit: "areas", description: "What I enjoy learning and improving", tools: ["UI/UX Design", "Responsive Design", "Data Analytics", "DSA"] }
+    ];
+
+    const stackSection = document.getElementById('stack');
+    const stackWheel = document.getElementById('stackWheel');
+    const stackSideNav = document.getElementById('stackSideNav');
+    const wheelCenterTitle = document.getElementById('wheelCenterTitle');
+    const wheelCenterDescription = document.getElementById('wheelCenterDescription');
+    const wheelCenterTools = document.getElementById('wheelCenterTools');
+
+    let lastRenderedStackIdx = -1;
+
+    // Build the 6 radial wheel cards and 6 right-hand side labels once
+    function initStackWheelDOM() {
+      stackWheel.innerHTML = '';
+      stackSideNav.innerHTML = '';
+
+      const isPhone = window.innerWidth < 640;
+      const isTablet = window.innerWidth < 1024;
+      const radius = isPhone ? Math.max(72, Math.min(128, window.innerWidth / 2 - 34)) : (isTablet ? 170 : 192);
+
+      stackCategories.forEach((cat, idx) => {
+        const angleDeg = idx * 60; // 0�, 60�, 120�, 180�, 240�, 300�
+
+        const card = document.createElement('button');
+        card.className = isPhone
+          ? "wheel-card absolute left-1/2 top-1/2 -ml-[31px] -mt-[34px] w-[62px] h-[68px] rounded-lg p-1.5 flex flex-col justify-between text-left shadow-md cursor-pointer transition-colors duration-300 bg-[#141414] text-white"
+          : isTablet
+            ? "wheel-card absolute left-1/2 top-1/2 -ml-14 -mt-16 w-28 h-32 rounded-2xl p-3 flex flex-col justify-between text-left shadow-xl cursor-pointer transition-colors duration-300 bg-[#141414] text-white"
+            : "wheel-card absolute left-1/2 top-1/2 -ml-16 -mt-20 w-32 h-40 rounded-2xl p-4 flex flex-col justify-between text-left shadow-xl cursor-pointer transition-colors duration-300 bg-[#141414] text-white";
+        card.style.transform = `rotate(${angleDeg}deg) translateY(-${radius}px)`;
+        card.innerHTML = `
+          <div class="wheel-card-title font-bold ${isPhone ? 'text-[8px]' : 'text-xs sm:text-sm'} leading-tight">${cat.name}</div>
+          <div class="wheel-card-count font-mono ${isPhone ? 'text-[7px]' : 'text-[10px] sm:text-xs'} text-neutral-400">${cat.tools.length} ${cat.unit}</div>
+        `;
+        card.onclick = () => scrollToStackIndex(idx);
+        stackWheel.appendChild(card);
+
+        const navBtn = document.createElement('button');
+        navBtn.className = "stack-nav-btn text-right transition-all duration-200 font-medium text-neutral-500 hover:text-[#111315]";
+        navBtn.textContent = cat.name;
+        navBtn.onclick = () => scrollToStackIndex(idx);
+        stackSideNav.appendChild(navBtn);
+      });
+    }
+
+    // Smoothly scroll window to the exact scroll position corresponding to card `idx`
+    function scrollToStackIndex(idx) {
+      const totalScroll = stackSection.offsetHeight - window.innerHeight;
+      const targetY = stackSection.offsetTop + (idx / (stackCategories.length - 1)) * totalScroll;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+
+    // Continuous scroll listener: maps scroll progress (0 -> 1) directly to wheel angle (0� -> -300�)
+    function updateStackWheelScroll() {
+      const rect = stackSection.getBoundingClientRect();
+      const totalScroll = stackSection.offsetHeight - window.innerHeight;
+      if (totalScroll <= 0) return;
+
+      // Progress 0 (Interfaces at 12 o'clock) to 1 (Security and ML at 12 o'clock)
+      const p = Math.min(1, Math.max(0, -rect.top / totalScroll));
+      const maxAngle = (stackCategories.length - 1) * 60; // 300 degrees
+      const currentRotation = -(p * maxAngle);
+
+      // Continuous rotation: scrolling down rotates counter-clockwise, scrolling up reverses clockwise!
+      stackWheel.style.transform = `rotate(${currentRotation}deg)`;
+
+      // Determine whichever card is closest to 12 o'clock (0 deg)
+      const activeIdx = Math.round(p * (stackCategories.length - 1));
+
+      if (activeIdx !== lastRenderedStackIdx) {
+        lastRenderedStackIdx = activeIdx;
+
+        const cards = stackWheel.querySelectorAll('.wheel-card');
+        const navBtns = stackSideNav.querySelectorAll('.stack-nav-btn');
+
+        cards.forEach((card, idx) => {
+          const isActive = idx === activeIdx;
+          const countEl = card.querySelector('.wheel-card-count');
+          if (isActive) {
+            card.classList.remove('bg-[#141414]', 'text-white');
+            card.classList.add('bg-[#2ab598]', 'text-[#111315]');
+            countEl.classList.remove('text-neutral-400');
+            countEl.classList.add('text-black/75');
+          } else {
+            card.classList.add('bg-[#141414]', 'text-white');
+            card.classList.remove('bg-[#2ab598]', 'text-[#111315]');
+            countEl.classList.add('text-neutral-400');
+            countEl.classList.remove('text-black/75');
+          }
+        });
+
+        navBtns.forEach((btn, idx) => {
+          if (idx === activeIdx) {
+            btn.classList.remove('text-neutral-500');
+            btn.classList.add('text-[#111315]', 'font-bold', 'scale-105');
+          } else {
+            btn.classList.add('text-neutral-500');
+            btn.classList.remove('text-[#111315]', 'font-bold', 'scale-105');
+          }
+        });
+
+        const activeCat = stackCategories[activeIdx];
+        wheelCenterTitle.textContent = activeCat.name;
+        wheelCenterDescription.textContent = activeCat.description;
+        wheelCenterTools.innerHTML = activeCat.tools.map(t => `<li class="rounded-full bg-white/80 border border-black/10 px-2 py-1">${t}</li>`).join('');
+      }
+    }
+
+    /* =====================================================================
+       5. ADAPTIVE NAVBAR THEME + SCROLL LISTENERS + MODAL
+    ===================================================================== */
+    const navbar = document.getElementById('navbar');
+    const navDot = document.getElementById('navDot');
+
+    function updateNavbarTheme() {
+      const workTop = document.getElementById('work').getBoundingClientRect().top;
+      const researchTop = document.getElementById('research').getBoundingClientRect().top;
+
+      if (workTop <= 64 && researchTop > 64) {
+        navbar.classList.remove('bg-darkBg/80', 'text-white');
+        navbar.classList.add('bg-lightBg/85', 'text-[#111315]');
+        navDot.classList.remove('bg-white');
+        navDot.classList.add('bg-[#111315]');
+      } else {
+        navbar.classList.add('bg-darkBg/80', 'text-white');
+        navbar.classList.remove('bg-lightBg/85', 'text-[#111315]');
+        navDot.classList.add('bg-white');
+        navDot.classList.remove('bg-[#111315]');
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      updateHeroScroll();
+      updateWhoamiScroll();
+      updateJourneyScroll();
+      updateStackWheelScroll();
+      updateNavbarTheme();
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      initStackWheelDOM();
+      lastRenderedStackIdx = -1;
+      updateStackWheelScroll();
+      updateJourneyScroll();
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('searchModal');
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('modalSearchInput').focus();
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('openSearchBtn').onclick = openModal;
+    document.getElementById('closeSearchBtn').onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        modal.classList.contains('hidden') ? openModal() : closeModal();
+      }
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = "Message Sent ?";
+      setTimeout(() => {
+        btn.textContent = "Send Message";
+        e.target.reset();
+      }, 3000);
+    }
+
+    /* Background music playback is paused for now.
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const musicVolume = 0.12;
+    backgroundMusic.volume = musicVolume;
+    backgroundMusic.play().catch(() => {
+      // If audible autoplay is blocked, retry on the visitor's first interaction.
+      const startMusic = () => {
+        backgroundMusic.volume = musicVolume;
+        backgroundMusic.play().catch(() => {});
+        document.removeEventListener('pointerdown', startMusic);
+        document.removeEventListener('keydown', startMusic);
+      };
+      document.addEventListener('pointerdown', startMusic, { once: true });
+      document.addEventListener('keydown', startMusic, { once: true });
+    });
+    */
+
+    // Initialize all sections on load
+    initStackWheelDOM();
+    updateHeroScroll();
+    updateWhoamiScroll();
+    updateJourneyScroll();
+    updateStackWheelScroll();
+    updateNavbarTheme();
+  </script>
+</body>
+</html>
